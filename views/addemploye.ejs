@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= emp ? 'Edit Employee' : 'Add Employee' %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background-color:#34495e;">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white" href="#">EmployeeApp</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link text-white active" href="/basic">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/basic/form">Add Employee</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2><%= emp ? 'Edit Employee' : 'Add New Employee' %></h2>
+    <form method="POST" action="<%= emp ? '/basic/update/' + emp._id : '/basic/add' %>">
+      <div class="mb-3">
+        <label for="name" class="form-label">Employee Name</label>
+        <input id="name" type="text" class="form-control" name="name" value="<%= emp ? emp.name : '' %>" required />
+      </div>
+      <div class="mb-3">
+        <label for="designation" class="form-label">Designation</label>
+        <input id="designation" type="text" class="form-control" name="designation" value="<%= emp ? emp.designation : '' %>" required />
+      </div>
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input id="location" type="text" class="form-control" name="location" value="<%= emp ? emp.location : '' %>" required />
+      </div>
+      <div class="mb-3">
+        <label for="salary" class="form-label">Salary</label>
+        <input id="salary" type="number" class="form-control" name="salary" value="<%= emp ? emp.salary : '' %>" required />
+      </div>
+      <button type="submit" class="btn btn-primary"><%= emp ? 'Update Employee' : 'Add Employee' %></button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
